@@ -382,7 +382,9 @@ class Workspace extends ChangeNotifier implements ColorThemeStorage {
         .where((project) => project.path == path)
         .firstOrNull;
     if (project != null) return !isHidden(project);
-    if (!_folders.contains(path) && !_recentFolders.contains(path)) return false;
+    if (!_folders.contains(path) && !_recentFolders.contains(path)) {
+      return false;
+    }
     return !_hiddenProjects.containsKey(path) && !_hiding.contains(path);
   }
 

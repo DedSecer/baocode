@@ -218,7 +218,9 @@ class CodeTarget {
         ? path
         : context.join(cwd, path);
     return CodeTarget(
-      RemoteLocation.isRemote(absolute) ? absolute : context.normalize(absolute),
+      RemoteLocation.isRemote(absolute)
+          ? absolute
+          : context.normalize(absolute),
       line: target.line,
       column: target.column,
     );
